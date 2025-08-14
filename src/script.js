@@ -4,11 +4,7 @@ const list = document.getElementById('list');
 const feedback = document.getElementById('feedback');
 const heartsNum = document.getElementById('hearts-num');
 const disableHeartsButton = document.getElementById('disable-hearts');
-// Mudar layout e a estilização do CSS para ficar mais bonito visualmente OK!
-// Mudar o set de questões OK!
-// Identificar possível feature faltando para melhorar a experiência do jogador: + / -
-// Ao finalizar o jogo, mostrar mais do que um aviso de que o jogo acabou (posso mudar o aviso apenas mudando para o botão "restart" e reiniciar o jogo se o "player" quiser)
-// As respostas vão mudar de estilo: Quando acertar a opção, mostrar além da resposta certa (uma descrição detalhando a resposta). Quando a opção for a erra, mostrar o por que está errada. + / -
+
 const setOfQuestions = [{
     question: "1°) What are the two modes of thinking to learn and solve problems?", 
     answers: ["Visual and Creative thinking", "Relax and Intuition thinking", "Diffuse and Focused thinking ", "Memory and Passive thinking"],
@@ -104,14 +100,13 @@ let clicked = false;
 let hearts = 5;
 let heartSystemIsEnabled = true;
 let currentQuestion = 0;
-//Momento em que aparecerá as perguntas
+
 const initialScreen = () => {
     currentQuestion = 0;
     feedback.innerHTML = "";
     button.textContent = "Next Question"
     hearts = 5;
     updateHeartScreen();
-    //function que insere as opções da pergunta atual
     showQuestion();
 };
 
@@ -125,7 +120,7 @@ const showQuestion = () => {
         item.classList.add('list')
         item.innerHTML = `<a href="#">${answer}</a>`;
         item.addEventListener('click', (event) => {
-            if (clicked || event.target.style.backgroundColor === "red") return;
+            if (clicked || event.target.style.backgroundColor === "red") return; // This line does not allow the user to click on right or wrong answers if they have already made a choice.
             const clickItem = event.target;
             const answerClick = index;
             disableLinks();
@@ -142,7 +137,6 @@ const updateHeartScreen = () => {
     }
 }
 
-//desabilita a ação de clicar nos links até que a tentativa seja reiniciada
 const disableLinks = () => {
     const allLinks = document.querySelectorAll('.list a')
     allLinks.forEach(link => {
